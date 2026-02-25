@@ -1,0 +1,217 @@
+<!DOCTYPE html> 
+<html> 
+<!-- The following code has been developed by students and/or researchers of the Freshman Research Initiative DIY Diagnostics Stream at The University of Texas at Austin.  This code is shared for demo...
+ 
+THIS CODE SHOULD NOT BE USED TO DIAGNOSE ANY KIND OF MEDICAL CONDITION.
+ 
+Authors in chronological order of contribution:
+Tim Riedel
+Isis Maldonado Nino <!--added my name-->
+ 
+<!--Further Information:
+http://cns.utexas.edu/fri
+ 
+Research Educator:
+Timothy Riedel
+triedel@utexas.edu
+ 
+Brief Description of Goal of Code:
+Diagnostic tool to distinguish between cold and allergies
+ 
+Known Issues:
+The burnt orange color isnt there--> 
+
+	
+<head> 
+	<title>Cold or Allergies?</title>  
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+	<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/colors_flat.css">
+</head>
+<!--somehow this is what the gitub gemini told me i needed to add in order for the codes to work although
+	it was not this long on the original app 3, bu maybe think it is because of the number of questions-->
+	<!-- changes allergy counts and something happened to the app on the other end therefore left it how it is-->
+<script>
+	var allergy_count = 0;
+	var cold_count = 0;
+
+	function allergyAdd(){
+		allergy_count = allergy_count + 1;
+		console.log("Allergy count: " + allergy_count); 
+	}
+
+	function coldAdd(){
+		cold_count = cold_count + 1;
+		console.log("Cold count: " + cold_count);
+	} 
+
+	function goToPage(pageId){
+		// Hide all pages
+		var pages = document.querySelectorAll('.page');
+		pages.forEach(function(page) {
+			page.style.display = 'none';
+			page.classList.remove('active');
+		});
+		
+		// Show the target page <1--this will be used for allergy count, cold count, and results page-->
+		var targetPage = document.getElementById(pageId);
+		targetPage.style.display = 'block';
+		targetPage.classList.add('active');
+		// Show results if on results page 
+		if(pageId === 'results'){
+			showResults();
+		}
+	}
+
+	function showResults(){
+		var resultText = document.getElementById('resultText');
+		if(allergy_count > cold_count){
+			resultText.innerHTML = '<h2>You likely have Allergies</h2><p>Allergy score: ' + allergy_count + '</p>';
+		} else if(cold_count > allergy_count){
+			resultText.innerHTML = '<h2>You likely have a Cold</h2><p>Cold score: ' + cold_count + '</p>';
+		} else {
+			resultText.innerHTML = '<h2>Results are Inconclusive</h2><p>Your scores are equal. Consider consulting a doctor.</p>';
+		}
+	}
+</script>
+<!--this part of the code wont let me type comments in the lines therefore I am typing them here, but the previous code will be the results-->
+<!--also got help from gemini to figure out how the results page worked and why it wasnt calculating it by
+	percentages but rather by questions answered-->
+<!-- added some stuff from edits that gemini gave me and also from the original copy of the app 3
+	took me a lot of tries to change the font and yes and no answer colors but I used gemini to help, 
+	somehow ended up deleting the burt orange headlines but I got color on the boxes-->
+
+<style>	
+	body {
+		margin: 0em;
+	}
+
+	.page {
+		display: none;
+		width: 100%;
+		min-height: 100vh;
+		position: relative;
+		overflow-y: auto; 
+	} 
+	.page.active {
+		display: block !important;
+	}
+	</style>
+<!--this is where the deleting happened where somehow the color burnt orage disappeared-->
+	<body>
+	<!-- HOME PAGE --> <!--from here is where the code works okay but the colors arent showing up-->
+	<div id="home" class="page active">
+		<div id="header" class="w3-container w3-flat-carrot">
+			<h1>Cold or Allergies?</h1>
+		</div>
+		
+		<div id="content" class="w3-container">
+			<p>Are you feeling like you might have a cold but wonder if it is allergies? Answer a few short questions to find out!</p>
+			
+			<button class="w3-btn w3-grey w3-round" onclick="goToPage('one')">Get Started</button>
+			
+			<p>The following code has been developed by students and/or researchers of the Freshman Research Initiative DIY Diagnostics Stream at The University of Texas at Austin.</p>
+			
+			<p><strong>THIS CODE SHOULD NOT BE USED TO DIAGNOSE ANY KIND OF MEDICAL CONDITION.</strong></p>
+		</div>
+	</div> <!--copied this from the orignal font over to this one but chnages up the color and type of button-->
+	<!-- QUESTION 1 -->
+	<div class="page" id="one">
+		<div id="header" class="w3-container w3-flat-carrot">
+			<h1>Question 1</h1>
+		</div>
+	
+		<div id="content" class="w3-container">
+			<p>Are your eyes watery or itchy?</p>    
+			<button class="w3-button w3-blue" onclick="allergyAdd(); goToPage('two')">Yes</button>
+			<button class="w3-button w3-red" onclick="coldAdd(); goToPage('two')">No</button> <!--added color changes to the buttons from w3 examples/codinng-->
+		</div>
+	</div> <!--will use this question format for the other questions-->
+
+	<!-- QUESTION 2 -->
+	<div class="page" id="two">
+		<div id="header" class="w3-container w3-flat-carrot">
+			<h1>Question 2</h1>
+		</div>
+		<div id="content" class="w3-container">
+			<p>Do you have a fever?</p>
+			<button class="w3-button w3-blue" onclick="coldAdd(); goToPage('three')">Yes</button> <!--switched-->
+			<button class="w3-button w3-red" onclick="allergyAdd(); goToPage('three')">No</button> <!--switched-->
+		</div>
+	</div> <!--changed the values of colors and also used this same font for each extra question I had-->
+
+	<!-- QUESTION 3 --> <!--changes to question number-->
+	<div class="page" id="three">
+		<div id="header" class="w3-container w3-flat-carrot">
+			<h1>Question 3</h1> 
+		</div>
+
+		<div id="content" class="w3-container">
+			<p>Do you have a sore throat?</p>
+			<button class="w3-button w3-blue" onclick="coldAdd(); goToPage('four')">Yes</button> 
+			<button class="w3-button w3-red" onclick="allergyAdd(); goToPage('four')">No</button> 
+		</div>
+	</div> <!--used the github gemini provided to help solve for the codes on the questions and how to insert the buttons-->
+
+	<!-- QUESTION 4 --> <!--changes to question number-->
+	<div class="page" id="four">
+		<div id="header" class="w3-container w3-flat-carrot">
+			<h1>Question 4</h1>
+		</div> <!--will add more questions after this one, anything that doesnt work on the next few pages is code replication faliure-->
+		<!--added 2 more questions as rubric said and also copied the same format as the other four questions down to these ones,
+		I switched the responses around to add and also changes the results page-->
+		<div id="content" class="w3-container">
+			<p>Are your symptoms seasonal or chronic?</p> <!--switched the results page to question 6-->
+			<button class="w3-button w3-blue" onclick="allergyAdd(); goToPage('five')">Yes (Seasonal/Chronic)</button> 
+			<button class="w3-button w3-red" onclick="coldAdd(); goToPage('five')">No (New/Temporary)</button> 
+		</div> <!--normal copy of app 3 from DIY-->
+	</div>
+
+		<!-- QUESTION 5 --> <!--added page number-->
+	<div class="page" id="five">
+		<div id="header" class="w3-container w3-flat-carrot">
+			<h1>Question 5</h1>
+		</div>
+	<!--switched the question number from 4 to 5-->
+		<div id="content" class="w3-container">
+			<p>Is your skin itchy?</p>
+			<button class="w3-button w3-blue" onclick="allergyAdd(); goToPage('six')">Yes</button> <!--rearranged the order of onclick allergy or cold add-->
+			<button class="w3-button w3-red" onclick="coldAdd(); goToPage('six')">No</button>
+		</div>
+	</div>
+<!--acidentally erased some coding that was part of question four therefore had to rearange the numbering of pages and 
+		calculation to make sure the response went to the right diagnostic-->
+		<!-- QUESTION 6 -->
+	<div class="page" id="six">
+		<div id="header" class="w3-container w3-flat-carrot"> <!--added question six-->
+			<h1>Question 6</h1>
+		</div>
+	<!--got these buttons from w3 and used code for their color, although I flipped the cold add and allergy add for the buttons-->
+		<div id="content" class="w3-container">
+			<p>Do you have discomfort in your trachea?</p>
+			<button class="w3-button w3-blue" onclick="coldAdd(); goToPage('results')">Yes</button <!--flipped buttons-->
+			<button class="w3-button w3-red" onclick="allergyAdd(); goToPage('results')">No</button>
+		</div>
+	</div>
+<!--for some reason questions five and six only show up certain times/with certain choices but cant figure out how to change this-->
+<!--didnt change resukts page but somehow the orange color is still in there but wont show up
+		will need to figure out how to fix this but not that big of a problem bucause the app still works fine-->
+		<!-- RESULTS PAGE -->
+	<div class="page" id="results">
+		<div id="header" class="w3-container w3-flat-carrot"> <!--dont know where the color of carrot is going, couldnt fix it-->
+			<h1>Your Results</h1>
+		</div>
+		
+		<div id="content" class="w3-container">
+			<p id="resultText"></p> <!--results displaying good-->
+			<button class="w3-button w3-grey" onclick="location.reload()">Start Over</button>
+		</div>
+	</div>
+
+	<footer class="w3-bottom w3-container w3-flat-carrot">
+		<p>DIY Diagnostics Stream - University of Texas at Austin</p>
+	</footer>
+
+</body>
+</html>
